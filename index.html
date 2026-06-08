@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Hora CDMX</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: white;
+        font-family: Arial, Helvetica, sans-serif;
+        text-align: center;
+    }
+    #hora {
+        font-size: 96px;
+        font-weight: bold;
+    }
+    #fecha {
+        font-size: 28px;
+        margin-top: 10px;
+    }
+</style>
+</head>
+<body>
+
+<div id="hora"></div>
+<div id="fecha"></div>
+
+<script>
+function actualizarHora() {
+    const opcionesHora = {
+        timeZone: 'America/Mexico_City',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+    };
+
+    const opcionesFecha = {
+        timeZone: 'America/Mexico_City',
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+    };
+
+    const ahora = new Date();
+
+    const hora = ahora.toLocaleTimeString('es-MX', opcionesHora);
+    const fecha = ahora.toLocaleDateString('es-MX', opcionesFecha);
+
+    const semana = Math.ceil(
+        (((ahora - new Date(ahora.getFullYear(),0,1)) / 86400000) + new Date(ahora.getFullYear(),0,1).getDay()+1) / 7
+    );
+
+    document.getElementById('hora').innerText = hora;
+    document.getElementById('fecha').innerText =
+        fecha.charAt(0).toUpperCase() + fecha.slice(1) + ', Semana ' + semana;
+}
+
+setInterval(actualizarHora, 1000);
+actualizarHora();
+</script>
+
+</body>
+</html>
